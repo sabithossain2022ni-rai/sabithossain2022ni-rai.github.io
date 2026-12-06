@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syed Sabit Hossain</title>
+<meta name="description" content="Syed Sabit Hossain: final-year CSE student at AIUB and AI/ML researcher in Dhaka. Eight research papers including a Q1 Elsevier journal article and an IEEE Xplore conference paper. Medical imaging, health analytics, full-stack and IoT.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('sh-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+/* VOICE  a researcher's personal site: calm, exact, confident
+   IDEA   a journal article: abstract, figure 1, references, appendix of work
+   PICTURE DP with live rings and a drifting network behind the name; Fig. 1, a dark scan-viewer with four animated views drawn from his papers
+   COLOUR white paper, ink #14110f, ultramarine #1d2bd8; night charcoal #1c1c1f with periwinkle
+   TYPE   Spectral 500/600 for titles and figures, Inter for text
+   LAYOUT name and key figures across the top, Fig. 1 full width beneath; phone stacks name, figure, figures */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1c1c1f);--ink:light-dark(#14110f,#ecebf3);--mute:light-dark(#585c6b,#a4a8ba);--line:light-dark(#e3e4eb,#34343a);--soft:light-dark(#f3f4f9,#252529);--acc:light-dark(#1d2bd8,#929bff);--on:light-dark(#ffffff,#1c1c1f);--tint:light-dark(#eceefe,#2b2c40);--warm:light-dark(#e2553a,#ff7a5c);--dot:light-dark(rgba(29,43,216,.09),rgba(146,155,255,.1))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,figure{margin:0}ul,ol{padding:0;list-style:none}a{color:inherit}button{font:inherit;color:inherit}
+h1,h2,.serif{font-family:Spectral,Georgia,serif;font-weight:500;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding-block:clamp(56px,7vw,96px);border-top:1px solid var(--line)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px 48px;align-items:end;margin-bottom:clamp(28px,4vw,44px)}
+.head h2{font-size:clamp(34px,4.4vw,50px)}.head p{color:var(--mute);max-width:36em}
+:focus-visible{outline:2.5px solid var(--acc);outline-offset:3px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 20px;border-radius:999px;border:1.5px solid var(--acc);background:var(--acc);color:var(--on);font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}.btn.alt:hover{border-color:var(--acc);color:var(--acc)}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg button{min-height:42px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:14.5px;font-weight:500;color:var(--mute)}
+.seg button:hover{color:var(--ink);border-color:var(--acc)}.seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}.seg .n{opacity:.65;font-size:13px;margin-left:4px}
+@media (max-width:860px){.head{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.skip{position:absolute;left:-999px;top:8px;z-index:99;background:var(--acc);color:var(--on);padding:10px 16px;border-radius:8px}.skip:focus{left:12px}
+.bar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:12px;min-height:66px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;margin-right:auto;white-space:nowrap}
+.mono{width:40px;height:40px;border-radius:50%;padding:2px;background:conic-gradient(from 210deg,var(--acc),var(--warm),var(--acc));flex:none}.mono img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid var(--bg)}
+.nav{display:flex;gap:2px}.nav a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:999px;text-decoration:none;font-size:14.5px;font-weight:500;color:var(--mute);white-space:nowrap}
+.nav a:hover{color:var(--acc)}.nav a.on{color:var(--ink);background:var(--soft)}
+.ic{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--bg);display:grid;place-items:center;cursor:pointer;flex:none}
+.ic:hover{border-color:var(--acc);color:var(--acc)}.ic svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.bar .btn{min-height:40px;padding:0 16px;font-size:14px}
+@media (max-width:1000px){.bar .wrap{flex-wrap:wrap;padding-bottom:0}.nav{order:3;width:100%;overflow-x:auto;scrollbar-width:none;padding-bottom:6px;margin:0 -6px}.nav a{flex:none}}
+@media (max-width:560px){.bar .btn{display:none}.brand span.full{font-size:15px}}
+</style>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+ <div class="wrap">
+  <a class="brand" href="#top" aria-label="Syed Sabit Hossain, back to top"><span class="mono" aria-hidden="true"><img src="img/dp.jpg" alt="" width="38" height="38"></span><span class="full">Syed Sabit Hossain</span></a>
+  <nav class="nav" id="nav" aria-label="Sections"><a href="#about">About</a><a href="#research">Research</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
+  <button class="ic" id="theme" type="button" aria-label="Switch theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2 12h2.2M19.8 12H22M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg></button>
+  <a class="btn" href="#contact">Get in touch</a>
+ </div>
+</header>
+
+<main id="main">
+<style>
+.hero{position:relative;overflow:hidden;padding-block:clamp(36px,5vw,64px) clamp(48px,6vw,80px);background:radial-gradient(55% 60% at 88% 8%,color-mix(in srgb,var(--acc) 16%,transparent),transparent 70%),radial-gradient(45% 45% at 4% 96%,color-mix(in srgb,var(--warm) 12%,transparent),transparent 70%)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(var(--dot) 1.2px,transparent 1.6px) 0 0/22px 22px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);mask-image:linear-gradient(180deg,#000,transparent 85%);pointer-events:none}
+#net{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-mask-image:radial-gradient(70% 60% at 80% 20%,#000,transparent);mask-image:radial-gradient(70% 60% at 80% 20%,#000,transparent)}
+.hero .wrap{position:relative;z-index:1}
+.top{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px 56px;align-items:end}
+.who{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px;position:relative;padding-top:clamp(8px,2vw,24px)}
+.id{position:relative;z-index:2;display:grid;justify-items:center;gap:12px}
+.who .id p{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 14px}
+.av{position:relative;width:156px;height:156px;flex:none}
+.rings{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;z-index:0}
+.rings i{position:absolute;border-radius:50%;border:1px solid var(--line);transform:translate(-50%,-50%);animation:pulse 3.6s ease-in-out infinite}
+.rings i:nth-child(1){width:188px;height:188px;border-color:var(--acc);animation:ping 2.8s cubic-bezier(0,0,.2,1) infinite}
+.rings i:nth-child(2){width:300px;height:300px}.rings i:nth-child(3){width:460px;height:460px;animation-delay:.6s}
+.rings i:nth-child(4){width:640px;height:640px;border-color:color-mix(in srgb,var(--acc) 40%,transparent);animation-delay:1.2s}.rings i:nth-child(5){width:900px;height:900px;animation-delay:1.8s}
+.ph{position:relative;z-index:1;width:156px;height:156px;border-radius:50%;box-shadow:0 0 0 6px var(--bg)}
+.ph::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--acc),var(--warm),transparent 55%,var(--acc));animation:spin 7s linear infinite}
+.ph img{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);border-radius:50%;object-fit:cover;border:3px solid var(--bg)}
+.who p{position:relative;z-index:1;line-height:1.4}.who b{display:flex;align-items:center;gap:8px;font-weight:600}.who small{color:var(--mute);font-size:14.5px}
+.who b i{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px color-mix(in srgb,#22c55e 25%,transparent);animation:pulse 1.8s infinite}
+.hero h1{position:relative;z-index:2;font-size:min(clamp(34px,4.6vw,58px),calc((100vw - 36px)/8.8));line-height:1.05;white-space:nowrap}
+.hero h1 span{display:inline-block;animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards}.hero h1 span:nth-child(2){animation-delay:.12s}.hero h1 span:nth-child(3){animation-delay:.24s}
+.typed{position:relative;z-index:2;margin-top:16px;min-height:1.35em;font:500 clamp(21px,2.4vw,28px)/1.35 Spectral,serif;color:var(--acc)}
+.typed .cur{display:inline-block;width:2px;height:1em;margin-left:3px;background:var(--warm);vertical-align:-.12em;animation:blink 1s step-end infinite}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lede,.cta,.kf{position:relative;z-index:2}
+@keyframes spin{to{transform:rotate(1turn)}}@keyframes pulse{50%{opacity:.35}}@keyframes blink{50%{opacity:0}}
+@keyframes ping{75%,100%{transform:translate(-50%,-50%) scale(1.6);opacity:0}}@keyframes rise{from{opacity:0;transform:translateY(.35em)}}
+@media (max-width:600px){.typed{min-height:2.7em}.av,.ph{width:124px;height:124px}.rings i:nth-child(n+4){display:none}}
+.lede{margin-top:14px;color:var(--mute);font-size:17px;max-width:38em}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.kf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:2px solid var(--ink)}
+.kf li{padding:14px 0 12px;border-bottom:1px solid var(--line)}.kf li:nth-child(odd){padding-right:16px;border-right:1px solid var(--line)}.kf li:nth-child(even){padding-left:16px}
+.kf b{display:block;font:500 clamp(34px,3.6vw,44px)/1 Spectral,serif;letter-spacing:-.02em}.kf span{display:block;font-size:14px;color:var(--mute);margin-top:6px;line-height:1.35}
+.f1{margin-top:clamp(32px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) 300px;background:#0b0c15;color:#e9e9f3;border-radius:22px;overflow:hidden}
+.fig{position:relative;min-height:380px}.fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.side{padding:22px;display:flex;flex-direction:column;gap:14px;border-left:1px solid #22253b}
+.side .t{display:grid;gap:6px}.side .t button{display:block;text-align:left;min-height:52px;padding:8px 14px;border-radius:12px;border:1px solid #262a44;background:transparent;color:#c9cbe0;cursor:pointer;font-size:14.5px;line-height:1.3}
+.side .t button small{display:block;color:#8d91aa;font-size:13px}.side .t button:hover{border-color:#929bff}
+.side .t button[aria-pressed=true]{background:#929bff;border-color:#929bff;color:#0b0c15}.side .t button[aria-pressed=true] small{color:#23264a}
+.cap{font-size:14px;line-height:1.5;color:#c3c6da;margin-top:auto}.cap b{display:block;color:#fff;font:500 18px/1.25 Spectral,serif;margin-bottom:4px}.cap em{display:block;margin-top:8px;color:#8d91aa;font-style:normal;font-size:13px}
+@media (max-width:980px){.top{grid-template-columns:minmax(0,1fr)}.f1{grid-template-columns:minmax(0,1fr)}.side{border-left:0;border-top:1px solid #22253b}.side .t{grid-template-columns:repeat(2,minmax(0,1fr))}.fig{min-height:320px}}
+@media (max-width:520px){.fig{min-height:270px}.side .t{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="hero" id="top">
+ <canvas id="net" aria-hidden="true"></canvas>
+ <div class="wrap">
+  <div class="top">
+   <div class="who">
+    <div class="av"><div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="ph"><img src="img/dp.jpg" alt="Syed Sabit Hossain" width="440" height="440"></div></div>
+    <div class="id">
+     <h1><span>Syed</span> <span>Sabit</span> <span>Hossain</span></h1>
+     <p><b><i aria-hidden="true"></i>Open to AI and data roles</b><small>Final-year CSE at AIUB, Dhaka</small></p>
+    </div>
+   </div>
+   <div>
+    <p class="typed"><span class="sr">AI/ML researcher in medical imaging and health analytics. I build interpretable medical AI, forecast hospital demand and ship full-stack systems.</span><span id="type" aria-hidden="true">I build interpretable medical AI</span><span class="cur" aria-hidden="true"></span></p>
+    <p class="lede">AI/ML researcher in medical imaging and health analytics. I build machine learning for MRI and hospital data, and the full-stack web, desktop and IoT systems around it. My work includes a Q1 Elsevier journal article and an IEEE Xplore conference paper.</p>
+    <div class="cta">
+     <a class="btn" href="#research">Read my research</a>
+     <a class="btn alt" href="https://github.com/sabithossain2022ni-rai" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub</a>
+     <a class="btn alt" href="https://www.linkedin.com/in/syed-sabit-hossain-970495312" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>LinkedIn</a>
+    </div>
+   </div>
+   <ul class="kf">
+    <li><b>8</b><span>research papers, 2 in journals</span></li>
+    <li><b>Q1</b><span>Elsevier journal article, 2026</span></li>
+    <li><b>3.60</b><span>CGPA, B.Sc. in CSE at AIUB</span></li>
+    <li><b>9</b><span>projects across AI, web, IoT and games</span></li>
+   </ul>
+  </div>
+
+  <figure class="f1" aria-labelledby="capT">
+   <div class="fig"><canvas id="cv" role="img" aria-label="Animated illustration of the selected research view"></canvas></div>
+   <div class="side">
+    <div class="t" id="tabs" role="group" aria-label="Choose a view"></div>
+    <figcaption class="cap" id="cap" aria-live="polite"></figcaption>
+   </div>
+  </figure>
+ </div>
+</section>
+
+<style>
+#about{background:linear-gradient(180deg,var(--soft),var(--bg) 70%)}
+.abs{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr) minmax(0,1fr);gap:32px 48px;align-items:start}
+.pics{position:relative;aspect-ratio:4/5.2;max-width:420px}
+.pics figure{position:absolute;margin:0;border-radius:20px;overflow:hidden;border:6px solid var(--bg);box-shadow:0 24px 50px -28px rgba(10,12,40,.55);transition:transform .35s}
+.pics img{display:block;width:100%;height:100%;object-fit:cover}
+.pics .p1{inset:0;transform:rotate(-2.5deg)}
+.pics figure:hover{transform:rotate(0) scale(1.03);z-index:2}
+.pics figcaption{position:absolute;left:10px;bottom:10px;padding:4px 10px;border-radius:999px;background:rgba(10,12,24,.7);color:#fff;font-size:13px;font-weight:500}
+@media (max-width:1100px){.abs{grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr)}.meta{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.pics{max-width:360px;margin:0 auto;width:100%}}
+@media (max-width:560px){.meta{grid-template-columns:minmax(0,1fr)}}
+.abs .txt p{font:500 clamp(19px,1.9vw,23px)/1.55 Spectral,serif}.abs .txt p+p{margin-top:18px;font:16.5px/1.65 Inter,sans-serif;color:var(--mute)}
+.meta{display:grid;gap:22px;align-content:start}
+.meta h3{font-size:14px;font-weight:600;margin-bottom:10px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}.tags span{padding:6px 13px;border-radius:999px;background:var(--soft);font-size:14px;font-weight:500}
+.tags.open span{background:var(--tint);color:var(--acc)}
+@media (max-width:860px){.abs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="about">
+ <div class="wrap">
+  <div class="head"><h2>Abstract</h2><p>Who I am, what I work on and what I'm looking for, in the order a reviewer would want it.</p></div>
+  <div class="abs">
+   <div class="pics">
+    <figure class="p1"><img src="img/garden.jpg" alt="Sabit standing on a path through a tea garden" width="600" height="800" loading="lazy"><figcaption>Away from the screen</figcaption></figure>
+   </div>
+   <div class="txt">
+    <p>I'm a final-year CSE student at American International University-Bangladesh with eight research papers, from brain tumour MRI classification to hospital resource forecasting and La³⁺-doped ferrites for energy storage.</p>
+    <p>I like work where research rigour and practical engineering both matter: a model has to be interpretable enough to trust and light enough to run, and the system around it has to be built properly. That's why I also ship web apps, desktop software, IoT hardware and even games built entirely in code.</p>
+   </div>
+   <div class="meta">
+    <div><h3>Open to</h3><div class="tags open"><span>AI roles</span><span>Data science</span><span>Health informatics</span><span>Research collaborations</span></div></div>
+    <div><h3>Keywords</h3><div class="tags"><span>Medical imaging</span><span>Interpretable CNNs</span><span>Predictive analytics</span><span>Sustainable AI</span><span>Data mining</span><span>IoT</span></div></div>
+    <div><h3>Languages</h3><div class="tags"><span>Bangla, native</span><span>English, fluent</span></div></div>
+    <div><h3>Also into</h3><div class="tags"><span>Interior design and layouts</span><span>Sports branding</span><span>Technology exploration</span></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+#research{position:relative;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 44px;background-color:var(--bg)}
+#research::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0,transparent 30%,transparent 70%,var(--bg)),linear-gradient(180deg,var(--bg),transparent 20%,transparent 80%,var(--bg));pointer-events:none}
+#research .wrap{position:relative}
+.hl article{position:relative;overflow:hidden}.hl article::after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(color-mix(in srgb,var(--acc) 22%,transparent),transparent 70%)}
+.rs{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:32px 48px;align-items:start}
+.hl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:28px}
+.hl article{border:1px solid var(--line);border-radius:18px;padding:20px 22px;background:var(--soft)}
+.hl small{font-size:13px;font-weight:600;color:var(--acc)}.hl h3{font:500 20px/1.3 Spectral,serif;margin-top:6px}.hl p{color:var(--mute);font-size:14.5px;margin-top:8px}
+.refs{counter-reset:r;border-top:2px solid var(--ink);margin-top:18px}
+.ref{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 16px;padding:20px 0;border-bottom:1px solid var(--line)}.ref[hidden]{display:none}
+.ref .no{font:500 18px Spectral,serif;color:var(--acc)}
+.ref h3{font:500 clamp(18px,1.7vw,21px)/1.35 Spectral,serif}.ref .v{color:var(--mute);font-size:15px;margin-top:4px}.ref .v i{color:var(--ink)}
+.ref .k{font-size:13px;color:var(--mute);margin-top:6px}
+.st{align-self:start;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;white-space:nowrap;border:1.5px solid var(--line);color:var(--mute)}
+.st.pub{background:var(--acc);border-color:var(--acc);color:var(--on)}.st.pre{border-color:var(--acc);color:var(--acc)}
+.tally{position:sticky;top:90px;border:1px solid var(--line);border-radius:18px;padding:22px}
+.tally h3{font:500 21px/1.25 Spectral,serif}.tally p{font-size:14px;color:var(--mute);margin-top:6px}
+.bars{display:grid;gap:4px;margin-top:16px}
+.bars button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:10px 10px;border-radius:12px;border:1px solid transparent;background:none;text-align:left;cursor:pointer;font-size:14.5px;min-height:44px}
+.bars button:hover{background:var(--soft)}.bars button[aria-pressed=true]{border-color:var(--acc);background:var(--tint)}
+.bars .tr{grid-column:1/-1;height:8px;border-radius:4px;background:var(--soft);overflow:hidden}.bars .tr i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.bars b{font-weight:600;font-variant-numeric:tabular-nums}
+.empty{padding:24px 0;color:var(--mute)}
+@media (max-width:980px){.rs{grid-template-columns:minmax(0,1fr)}.tally{position:static;order:-1}}
+@media (max-width:600px){.hl{grid-template-columns:minmax(0,1fr)}.ref{grid-template-columns:32px minmax(0,1fr)}.st{grid-column:2;justify-self:start;margin-top:6px}}
+</style>
+<section class="band" id="research">
+ <div class="wrap">
+  <div class="head"><h2>Research</h2><p>Two journal articles and six conference papers, newest first. Filter by type, or pick a topic on the right.</p></div>
+  <div class="hl">
+   <article><small>Q1 journal · Elsevier</small><h3>La³⁺-doped CoFe₂O₄ for energy storage</h3><p>Charge compensation, non-Debye relaxation and grain boundary dynamics, in <i>Surfaces and Interfaces</i>, published September 2026.</p></article>
+   <article><small>IEEE Xplore</small><h3>Real-time hospital resource management</h3><p>Predictive, optimised allocation with machine learning, presented at FET 2026 in the Kingdom of Bahrain.</p></article>
+  </div>
+  <div class="rs">
+   <div>
+    <div class="seg" id="rf" role="group" aria-label="Filter papers by type"></div>
+    <ol class="refs" id="refs"></ol>
+    <p class="empty" id="none" hidden>No papers match both filters. Clear the topic to see more.</p>
+   </div>
+   <aside class="tally">
+    <h3>Health leads the work</h3>
+    <p>Papers by topic. Pick one to filter the list.</p>
+    <div class="bars" id="bars"></div>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<style>
+#skills{background:radial-gradient(var(--dot) 1.2px,transparent 1.6px) 0 0/22px 22px,var(--soft)}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.groups button{display:grid;gap:2px;text-align:left;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--bg);cursor:pointer;min-height:44px}
+.groups button b{font:500 18px/1.2 Spectral,serif}.groups button span{font-size:13px;color:var(--mute)}
+.groups button:hover{border-color:var(--acc)}.groups button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}.groups button[aria-pressed=true] span{color:inherit;opacity:.7}
+.sk{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;margin-top:22px;align-items:start}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-size:14.5px;font-weight:500;transition:opacity .2s}
+.chip:hover{border-color:var(--acc)}.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on)}.chip.dim{opacity:.32}
+.used{border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:18px;padding:24px;background:var(--soft)}
+.used small{font-size:13.5px;color:var(--mute)}.used h3{font:500 32px/1.1 Spectral,serif;letter-spacing:-.02em;margin-top:4px}
+.used p{margin-top:10px;color:var(--mute)}.used ul{margin-top:12px;display:grid;gap:8px}.used li{display:flex;gap:10px;align-items:baseline}.used li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc);flex:none;transform:translateY(-2px)}
+@media (max-width:860px){.sk{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="skills">
+ <div class="wrap">
+  <div class="head"><h2>Skills</h2><p>Pick a group to narrow the list, then a skill to see where I used it.</p></div>
+  <div class="groups" id="groups" role="group" aria-label="Skill groups"></div>
+  <div class="sk">
+   <div class="chips" id="chips" role="group" aria-label="Skills"></div>
+   <div class="used" id="used" aria-live="polite"></div>
+  </div>
+ </div>
+</section>
+
+<style>
+#projects{position:relative;overflow:hidden}#projects .wrap{position:relative}
+#projects::before{content:"";position:absolute;left:-10%;right:-10%;top:38%;height:380px;background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 13%,transparent),color-mix(in srgb,var(--warm) 10%,transparent));transform:skewY(-8deg);pointer-events:none}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.pc{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--bg);transition:transform .25s,border-color .25s}
+.pc:hover{transform:translateY(-4px);border-color:var(--acc)}.pc[hidden]{display:none}
+.art{aspect-ratio:16/9;background:var(--soft);border-bottom:1px solid var(--line)}.art svg{display:block;width:100%;height:100%}
+.pc .b{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pc .m{font-size:13.5px;color:var(--mute)}.pc h3{font:500 21px/1.25 Spectral,serif}.pc p{color:var(--mute);font-size:15px}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}.tools span{font-size:13px;font-weight:500;background:var(--soft);border-radius:8px;padding:3px 10px}
+@media (max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="projects">
+ <div class="wrap">
+  <div class="head"><h2>Projects</h2><p>Models, hospital and rental platforms, desktop software, a 3D racer and an animated film written in code.</p></div>
+  <div class="seg" id="pf" role="group" aria-label="Filter projects"></div>
+  <div class="grid" id="pl"></div>
+ </div>
+</section>
+
+<style>
+.edu{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px 64px}
+.tl{position:relative;padding-left:30px}.tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl li{position:relative;padding-bottom:30px}.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:-30px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--acc)}
+.tl time{font-size:14px;font-weight:600;color:var(--acc)}.tl h3{font:500 22px/1.3 Spectral,serif;margin-top:2px}.tl p{color:var(--mute);font-size:15px}
+.gr{display:inline-block;margin-top:8px;font-weight:600;font-size:14px;padding:3px 12px;border-radius:999px;background:var(--tint);color:var(--acc)}
+.aw h3{font:500 22px Spectral,serif;margin-bottom:10px}
+.aw li{display:flex;gap:14px;align-items:flex-start;padding:15px 0;border-bottom:1px solid var(--line)}.aw li:first-child{border-top:1px solid var(--line)}
+.aw .i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--tint);color:var(--acc)}
+.aw .i svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.aw b{display:block;font-weight:600;line-height:1.4}.aw span{font-size:14px;color:var(--mute)}
+.refn{margin-top:22px;padding:16px 18px;border-radius:14px;background:var(--soft);font-size:14.5px;color:var(--mute)}
+@media (max-width:860px){.edu{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="education">
+ <div class="wrap">
+  <div class="head"><h2>Education</h2><p>Science from Chattogram to a CSE degree in Dhaka, with robotics competitions along the way.</p></div>
+  <div class="edu">
+   <ol class="tl">
+    <li><time>Expected 2026</time><h3>B.Sc. in Computer Science &amp; Engineering</h3><p>American International University-Bangladesh (AIUB), Dhaka</p><span class="gr">CGPA 3.60</span></li>
+    <li><time>2021</time><h3>Higher Secondary Certificate, Science</h3><p>Hajer-Taju Degree College, Chattogram</p><span class="gr">GPA 5.00</span></li>
+    <li><time>2019</time><h3>Secondary School Certificate, Science</h3><p>Railway Public High School, Chattogram</p><span class="gr">GPA 4.83</span></li>
+   </ol>
+   <div class="aw">
+    <h3>Activities and certificates</h3>
+    <ul>
+     <li><span class="i"><svg viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4M9 13h.01M15 13h.01M3 13v3M21 13v3"/></svg></span><div><b>Traction: Ovvuddouy 2025</b><span>Robostrikers segment, BRAC University</span></div></li>
+     <li><span class="i"><svg viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4M9 13h.01M15 13h.01M3 13v3M21 13v3"/></svg></span><div><b>National RoboFest 2024</b><span>East West University</span></div></li>
+     <li><span class="i"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m12 7 4 3-1.5 5h-5L8 10Z"/></svg></span><div><b>CS Fest 2023, Robo Soccer</b><span>AIUB</span></div></li>
+     <li><span class="i"><svg viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8 15.5a6 6 0 0 1 8 0M12 19h.01M2 9.5a14 14 0 0 1 20 0"/></svg></span><div><b>Cisco Networking</b><span>Course certificate</span></div></li>
+    </ul>
+    <p class="refn">Academic references from AIUB faculty in the Department of Computer Science are available on request.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+#contact{background:radial-gradient(50% 60% at 100% 100%,color-mix(in srgb,var(--acc) 14%,transparent),transparent 70%),radial-gradient(40% 50% at 0 0,color-mix(in srgb,var(--warm) 9%,transparent),transparent 70%)}
+.me{position:relative;margin-top:26px;border-radius:20px;overflow:hidden;aspect-ratio:16/10;border:1px solid var(--line)}
+.me img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.me figcaption{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(10,12,24,.72);color:#fff;font-size:13.5px;font-weight:500}
+.me figcaption i{width:8px;height:8px;border-radius:50%;background:#22c55e}
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 64px;align-items:start}
+.ct h2{font-size:clamp(36px,4.8vw,54px)}.ct .in{color:var(--mute);margin-top:16px;max-width:30em}
+.reach{margin-top:26px;display:grid;gap:10px}
+.rr{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;border:1px solid var(--line)}
+.rr .i{width:42px;height:42px;border-radius:12px;background:var(--tint);color:var(--acc);display:grid;place-items:center;flex:none}
+.rr .i svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.rr div{flex:1}.rr small{display:block;font-size:13px;color:var(--mute)}.rr a,.rr span{font-weight:600;overflow-wrap:anywhere;text-decoration:none}.rr a:hover{color:var(--acc)}
+.copy{border:1px solid var(--line);background:var(--soft);border-radius:999px;min-height:40px;padding:0 14px;font-size:13.5px;font-weight:600;cursor:pointer;flex:none}.copy:hover{border-color:var(--acc);color:var(--acc)}
+form{border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,30px);display:grid;gap:14px;background:var(--soft)}
+form h3{font:500 24px Spectral,serif}.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+input,textarea{font:16px Inter,sans-serif;width:100%;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}
+input:focus,textarea:focus{outline:none;border-color:var(--acc)}textarea{min-height:140px;resize:vertical}
+.note{font-size:14px;color:var(--mute);min-height:22px}.note.err{color:#d0342c}
+form .btn{justify-self:start}
+@media (max-width:860px){.ct{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.row{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="contact">
+ <div class="wrap ct">
+  <div>
+   <h2>Have a role or a research idea? Let's talk.</h2>
+   <p class="in">Email is the quickest way to reach me. I'm open to AI, data science and health informatics roles, and to research collaborations.</p>
+   <figure class="me"><img src="img/cafe.jpg" alt="Sabit seated at a café table" width="800" height="500" loading="lazy"><figcaption><i aria-hidden="true"></i>Based in Dhaka, Bangladesh</figcaption></figure>
+   <div class="reach">
+    <div class="rr"><span class="i"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><div><small>Email</small><a href="mailto:sabithossain2022ni@gmail.com">sabithossain2022ni@gmail.com</a></div><button class="copy" type="button" id="copy">Copy</button></div>
+    <div class="rr"><span class="i"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></span><div><small>LinkedIn</small><a href="https://www.linkedin.com/in/syed-sabit-hossain-970495312" target="_blank" rel="noopener">syed-sabit-hossain-970495312</a></div></div>
+    <div class="rr"><span class="i"><svg viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></span><div><small>GitHub</small><a href="https://github.com/sabithossain2022ni-rai" target="_blank" rel="noopener">sabithossain2022ni-rai</a></div></div>   </div>
+  </div>
+  <form id="cf" novalidate>
+   <h3>Write to me</h3>
+   <div class="row"><label for="fn">Name<input id="fn" autocomplete="name"></label><label for="fe">Your email<input id="fe" type="email" autocomplete="email"></label></div>
+   <label for="fs">Subject<input id="fs"></label>
+   <label for="fm">Message<textarea id="fm"></textarea></label>
+   <button class="btn" type="submit">Open in email app</button>
+   <p class="note" id="note" aria-live="polite"></p>
+  </form>
+ </div>
+</section>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);padding:30px 0 40px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+footer nav{display:flex;gap:8px}footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:500}footer a:hover{border-color:var(--acc);color:var(--acc)}
+</style>
+<footer><div class="wrap"><p>© 2026 Syed Sabit Hossain · Dhaka</p><nav aria-label="Elsewhere"><a href="https://github.com/sabithossain2022ni-rai" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/syed-sabit-hossain-970495312" target="_blank" rel="noopener">LinkedIn</a><a href="#top">Back to top</a></nav></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const EMAIL='sabithossain2022ni@gmail.com';
+const root=document.documentElement;
+
+/* theme */
+const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+const syncT=()=>$('#theme').setAttribute('aria-label',isDark()?'Switch to light theme':'Switch to dark theme');
+syncT();
+$('#theme').addEventListener('click',()=>{root.dataset.theme=isDark()?'light':'dark';try{localStorage.setItem('sh-theme',root.dataset.theme)}catch(e){}syncT()});
+
+/* active nav */
+const navA=$$('#nav a');
+const navIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)navA.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+$$('main section[id]').forEach(s=>navIO.observe(s));
+
+/* ---------- typewriter ---------- */
+const rnd=seed=>{let s=seed;return()=>(s=s*16807%2147483647)/2147483647};
+const LINES=['I build interpretable medical AI','I classify brain tumours from MRI','I forecast hospital demand','I ship full-stack and IoT systems','I turn research into working software'];
+const tEl=$('#type');
+if(!reduce){let li=0,ci=LINES[0].length,del=true;
+ const step=()=>{if(del){ci--;if(ci<=0){del=false;li=(li+1)%LINES.length}}else{ci++;if(ci>=LINES[li].length){del=true;tEl.textContent=LINES[li];return setTimeout(step,2200)}}
+  tEl.textContent=LINES[li].slice(0,Math.max(ci,0));setTimeout(step,del?30:65)};
+ setTimeout(step,2600)}
+
+/* ---------- hero network background ---------- */
+const net=$('#net'),nx=net.getContext('2d');let NW=0,NH=0,nodes=[],netOn=false;
+const netSize=()=>{const r=net.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);NW=r.width;NH=r.height;net.width=NW*d;net.height=NH*d;nx.setTransform(d,0,0,d,0,0);
+ const R=rnd(3),n=Math.round(Math.min(70,NW*NH/16000));nodes=Array.from({length:n},()=>({x:R()*NW,y:R()*NH,vx:(R()-.5)*.25,vy:(R()-.5)*.25}))};
+function netDraw(){const col=getComputedStyle($('.typed')).color;nx.clearRect(0,0,NW,NH);nx.strokeStyle=col;nx.fillStyle=col;
+ nodes.forEach(p=>{if(!reduce){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>NW)p.vx*=-1;if(p.y<0||p.y>NH)p.vy*=-1}});
+ for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){const a=nodes[i],b=nodes[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<140){nx.globalAlpha=(1-d/140)*.35;nx.lineWidth=1;nx.beginPath();nx.moveTo(a.x,a.y);nx.lineTo(b.x,b.y);nx.stroke()}}
+ nx.globalAlpha=.6;nodes.forEach(p=>{nx.beginPath();nx.arc(p.x,p.y,2,0,7);nx.fill()});nx.globalAlpha=1}
+function netLoop(){if(!netOn)return;netDraw();requestAnimationFrame(netLoop)}
+const netRO=new ResizeObserver(()=>{netSize();netDraw()});netRO.observe(net);
+const netIO=new IntersectionObserver(([e])=>{netOn=e.isIntersecting&&!reduce;if(netOn)requestAnimationFrame(netLoop)});netIO.observe(net);
+$('#theme').addEventListener('click',()=>{if(!netOn)netDraw()});
+
+/* ---------- Fig. 1 ---------- */
+const VIEWS=[
+ {k:'mri',l:'Brain tumour MRI',s:'Interpretable attention',t:'CerebriLite-CAM',p:'A lightweight attention network that classifies brain tumours from MRI and shows the region it relied on.',v:'IEEE COMPAS 2026, University of Dhaka'},
+ {k:'hosp',l:'Hospital resources',s:'Demand forecasting',t:'Predictive hospital resource management',p:'Forecasting bed demand ahead of time so staff, beds and equipment can be planned before the peak.',v:'FET 2026, Bahrain · IEEE Xplore'},
+ {k:'quake',l:'Earthquake data',s:'Data mining',t:'Bangladesh earthquake analysis',p:'Grouping recorded earthquake events with data mining techniques to surface patterns in the record.',v:'Journal of Geography & Natural Disasters, 2025'},
+ {k:'swarm',l:'Solar drone swarm',s:'Federated intelligence',t:'Federated swarm intelligence',p:'Solar-powered autonomous drones that learn together for disaster response and environmental monitoring.',v:'ICASF 2025, Abu Dhabi University'}
+];
+let cur=0,auto=!reduce,running=false,vis=true,W=0,H=0,t0=performance.now();
+const cv=$('#cv'),x=cv.getContext('2d');
+const C={bg:'#0b0c15',ink:'#e9e9f3',dim:'rgba(233,233,243,.32)',grid:'rgba(233,233,243,.08)',acc:'#929bff',heat:'#ff6b4a',sun:'#ffd84a',mute:'#8d91aa'};
+const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0)};
+const txt=(s,px,py,al='left',col=C.mute)=>{x.font='500 13px Inter,sans-serif';x.fillStyle=col;x.textAlign=al;x.fillText(s,px,py)};
+
+function mri(t){
+ const cx=W/2,cy=H/2+4,r=Math.min(W*.42,H*.42),rx=r*.8,ry=r;
+ x.lineWidth=r*.07;x.strokeStyle='rgba(233,233,243,.78)';x.beginPath();x.ellipse(cx,cy,rx*1.06,ry*1.06,0,0,7);x.stroke();
+ const g=x.createRadialGradient(cx,cy-ry*.2,r*.1,cx,cy,r);g.addColorStop(0,'#77798a');g.addColorStop(1,'#2a2c3a');
+ x.fillStyle=g;x.beginPath();x.ellipse(cx,cy,rx,ry,0,0,7);x.fill();
+ x.save();x.beginPath();x.ellipse(cx,cy,rx,ry,0,0,7);x.clip();
+ x.strokeStyle='rgba(15,16,24,.45)';x.lineWidth=1.6;
+ for(let k=1;k<7;k++){x.beginPath();for(let a=0;a<=6.3;a+=.04){const q=k/7*(1+.06*Math.sin(a*11+k*1.7));const px=cx+Math.cos(a)*rx*q,py=cy+Math.sin(a)*ry*q;a?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()}
+ x.strokeStyle='rgba(15,16,24,.7)';x.lineWidth=2.5;x.beginPath();x.moveTo(cx,cy-ry);x.lineTo(cx,cy+ry);x.stroke();
+ x.fillStyle='#14151f';[-1,1].forEach(sd=>{x.beginPath();x.ellipse(cx+sd*rx*.13,cy+ry*.02,rx*.07,ry*.2,sd*.25,0,7);x.fill()});
+ const tx=cx+rx*.42,ty=cy-ry*.28;x.fillStyle='#d6d8e4';x.beginPath();x.ellipse(tx,ty,r*.12,r*.1,.4,0,7);x.fill();
+ const s=1+.07*Math.sin(t*2.2),h=x.createRadialGradient(tx,ty,0,tx,ty,r*.46*s);
+ h.addColorStop(0,'rgba(255,80,50,.8)');h.addColorStop(.35,'rgba(255,200,70,.5)');h.addColorStop(.7,'rgba(110,140,255,.18)');h.addColorStop(1,'rgba(110,140,255,0)');
+ x.fillStyle=h;x.fillRect(cx-rx,cy-ry,rx*2,ry*2);
+ const sy=cy-ry+((t*.22)%1)*ry*2;x.fillStyle='rgba(146,155,255,.18)';x.fillRect(cx-rx,sy-14,rx*2,14);x.strokeStyle=C.acc;x.lineWidth=1.5;x.beginPath();x.moveTo(cx-rx,sy);x.lineTo(cx+rx,sy);x.stroke();
+ x.restore();
+ if(W>420){x.strokeStyle=C.dim;x.lineWidth=1;x.beginPath();x.moveTo(tx+r*.15,ty-r*.08);x.lineTo(cx+rx+24,ty-r*.3);x.lineTo(cx+rx+44,ty-r*.3);x.stroke();txt('model attention',cx+rx+50,ty-r*.3+4,'left',C.ink)}
+ txt('axial slice',18,H-18);
+}
+function hosp(t){
+ const m={l:44,r:18,t:28,b:34},pw=W-m.l-m.r,ph=H-m.t-m.b,N=42,F=14,bw=pw/(N+F);
+ const yv=v=>m.t+ph*(1-(v-40)/65);
+ x.strokeStyle=C.grid;x.lineWidth=1;[50,75,100].forEach(v=>{x.beginPath();x.moveTo(m.l,yv(v));x.lineTo(W-m.r,yv(v));x.stroke();txt(v+'%',m.l-8,yv(v)+4,'right')});
+ const r=rnd(7),d=[];for(let i=0;i<N+F;i++)d.push(68+11*Math.sin(i/5.5)+5*Math.sin(i/2.1)+r()*6+(i>N-6?(i-N+6)*1.1:0));
+ for(let i=0;i<N;i++){x.fillStyle=d[i]>90?'rgba(255,107,74,.75)':C.dim;const y=yv(d[i]);x.fillRect(m.l+i*bw+1.5,y,Math.max(1,bw-3),yv(40)-y)}
+ const X=i=>m.l+i*bw+bw/2,cap=yv(90);
+ x.fillStyle='rgba(146,155,255,.16)';x.beginPath();for(let i=N-1;i<N+F;i++){const w=(i-N+1)*1.1;const px=X(i),py=yv(d[i]+w);i===N-1?x.moveTo(px,py):x.lineTo(px,py)}for(let i=N+F-1;i>=N-1;i--)x.lineTo(X(i),yv(d[i]-(i-N+1)*1.1));x.fill();
+ x.strokeStyle=C.acc;x.lineWidth=3;x.lineJoin='round';x.beginPath();for(let i=N-1;i<N+F;i++){i===N-1?x.moveTo(X(i),yv(d[i])):x.lineTo(X(i),yv(d[i]))}x.stroke();
+ x.setLineDash([6,6]);x.strokeStyle=C.heat;x.lineWidth=1.5;x.beginPath();x.moveTo(m.l,cap);x.lineTo(W-m.r,cap);x.stroke();x.setLineDash([]);
+ txt('capacity',m.l+6,cap-8,'left',C.heat);
+ const nx=m.l+N*bw;x.strokeStyle=C.dim;x.beginPath();x.moveTo(nx,m.t-6);x.lineTo(nx,yv(40));x.stroke();
+ txt('past 6 weeks',m.l,H-12);if(W>380)txt('forecast',nx+8,H-12,'left',C.acc);
+ const p=(t*.18)%1,fi=N-1+p*(F-1),i0=Math.floor(fi),fr=fi-i0,vy=d[i0]+(d[Math.min(i0+1,N+F-1)]-d[i0])*fr;
+ x.fillStyle=C.acc;x.beginPath();x.arc(m.l+fi*bw+bw/2,yv(vy),6,0,7);x.fill();x.fillStyle='rgba(146,155,255,.25)';x.beginPath();x.arc(m.l+fi*bw+bw/2,yv(vy),14,0,7);x.fill();
+}
+function quake(t){
+ const cs=[[.27,.38,C.acc],[.6,.62,C.heat],[.78,.3,C.sun]],r=rnd(11),pts=[];
+ for(let i=0;i<140;i++){const c=cs[i%3],a=r()*6.28,dd=Math.sqrt(-2*Math.log(r()+1e-6))*.075;pts.push([(c[0]+Math.cos(a)*dd)*W,(c[1]+Math.sin(a)*dd*1.3)*H,c[2],1.6+r()*r()*5])}
+ x.strokeStyle=C.grid;x.lineWidth=1;for(let i=1;i<6;i++){x.beginPath();x.moveTo(0,H*i/6);x.lineTo(W,H*i/6);x.stroke();x.beginPath();x.moveTo(W*i/6,0);x.lineTo(W*i/6,H);x.stroke()}
+ pts.forEach(([px,py,c,m])=>{x.globalAlpha=.85;x.fillStyle=c;x.beginPath();x.arc(px,py,m,0,7);x.fill()});x.globalAlpha=1;
+ for(let j=0;j<4;j++){const ph=t*.5+j/4,k=Math.floor(ph),f=ph-k,p=pts[(k*37+j*53)%pts.length];x.strokeStyle=p[2];x.globalAlpha=1-f;x.lineWidth=2;x.beginPath();x.arc(p[0],p[1],6+f*Math.min(W,H)*.14,0,7);x.stroke()}
+ x.globalAlpha=1;
+ cs.forEach(([a,b,c],i)=>{const px=a*W,py=b*H;x.strokeStyle=C.ink;x.lineWidth=2;x.beginPath();x.moveTo(px-7,py);x.lineTo(px+7,py);x.moveTo(px,py-7);x.lineTo(px,py+7);x.stroke();if(W>360)txt('cluster '+'ABC'[i],px+12,py-Math.min(W,H)*.13,'left',C.ink)});
+ txt('events grouped by similarity',18,H-18);
+}
+function swarm(t){
+ const sx=W-60,sy=56;x.fillStyle=C.sun;x.beginPath();x.arc(sx,sy,20,0,7);x.fill();x.strokeStyle=C.sun;x.lineWidth=2.5;
+ for(let i=0;i<10;i++){const a=i/10*6.28+t*.2;x.beginPath();x.moveTo(sx+Math.cos(a)*28,sy+Math.sin(a)*28);x.lineTo(sx+Math.cos(a)*36,sy+Math.sin(a)*36);x.stroke()}
+ const zx=W*.62,zy=H*.68;x.setLineDash([5,6]);x.strokeStyle=C.heat;x.lineWidth=1.5;x.beginPath();x.ellipse(zx,zy,W*.16,H*.17,0,0,7);x.stroke();x.setLineDash([]);
+ if(W>380)txt('survey zone',zx,zy+H*.17+18,'center',C.heat);
+ const fx=W*(.42+.14*Math.sin(t*.25)),fy=H*(.5+.1*Math.sin(t*.4)),R=Math.min(W,H)*.3,ds=[];
+ for(let i=0;i<14;i++){const ring=.45+.55*((i%3)/2),a=i*2.399+t*(.3+(i%3)*.08);ds.push([fx+Math.cos(a)*R*ring,fy+Math.sin(a)*R*ring*.7])}
+ x.strokeStyle='rgba(146,155,255,.35)';x.lineWidth=1;for(let i=0;i<ds.length;i++)for(let j=i+1;j<ds.length;j++){const dx=ds[i][0]-ds[j][0],dy=ds[i][1]-ds[j][1];if(dx*dx+dy*dy<(R*.6)**2){x.beginPath();x.moveTo(ds[i][0],ds[i][1]);x.lineTo(ds[j][0],ds[j][1]);x.stroke()}}
+ ds.forEach(([px,py])=>{x.strokeStyle=C.ink;x.lineWidth=2;x.beginPath();x.moveTo(px-7,py-7);x.lineTo(px+7,py+7);x.moveTo(px+7,py-7);x.lineTo(px-7,py+7);x.stroke();x.fillStyle=C.acc;[[-7,-7],[7,-7],[-7,7],[7,7]].forEach(([a,b])=>{x.beginPath();x.arc(px+a,py+b,3.2,0,7);x.fill()})});
+ txt('drones sharing a model',18,H-18);
+}
+const DRAW={mri,hosp,quake,swarm};
+function draw(){const t=reduce?3:(performance.now()-t0)/1000;x.fillStyle=C.bg;x.fillRect(0,0,W,H);DRAW[VIEWS[cur].k](t)}
+function loop(){if(!running)return;draw();requestAnimationFrame(loop)}
+function start(){if(reduce||running||!vis||document.hidden)return;running=true;requestAnimationFrame(loop)}
+const tabs=$('#tabs');
+tabs.innerHTML=VIEWS.map((v,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}">${v.l}<small>${v.s}</small></button>`).join('');
+function show(i){cur=i;$$('#tabs button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));const v=VIEWS[i];
+ $('#cap').innerHTML=`<b>Fig. 1. ${v.t}</b>${v.p}<em>${v.v}. Illustration, not the paper's data.</em>`;cv.setAttribute('aria-label','Illustration: '+v.t);if(!running)draw()}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b){auto=false;show(+b.dataset.i)}});
+setInterval(()=>{if(auto&&vis&&!document.hidden)show((cur+1)%VIEWS.length)},7000);
+size();show(0);
+const figRO=new ResizeObserver(()=>{size();if(!running)draw()});figRO.observe(cv);
+const figIO=new IntersectionObserver(([e])=>{vis=e.isIntersecting;vis?start():running=false});figIO.observe(cv);
+document.addEventListener('visibilitychange',()=>document.hidden?running=false:start());
+
+/* ---------- research ---------- */
+const TOP={health:'Health and medical imaging',sus:'Sustainable AI',mat:'Materials for energy storage',dm:'Data mining'};
+const pubs=[
+ {ty:'j',tp:'mat',y:'2026',t:'Charge Compensation, Non-Debye Relaxation and Grain Boundary Dynamics in La³⁺-Doped CoFe₂O₄ for Energy Storage Applications',v:'<i>Surfaces and Interfaces</i> (Elsevier, Q1)',st:'Published',n:'Published September 2026'},
+ {ty:'c',tp:'health',y:'2026',t:'Real-Time Predictive and Optimized Hospital Resource Management Using Intelligent Machine Learning',v:'FET 2026, Kingdom of Bahrain',st:'Published',n:'Published in IEEE Xplore'},
+ {ty:'c',tp:'sus',y:'2026',t:'A Theoretical Framework for Energy-Constrained Machine Learning and Carbon Constraints',v:'ICECCME 2026, Bali, Indonesia',st:'Presented',n:'IEEE Xplore publication in process'},
+ {ty:'c',tp:'health',y:'2026',t:'CerebriLite-CAM: A Lightweight Interpretable Attention Network for Brain Tumor Classification from MRI',v:'IEEE COMPAS 2026, University of Dhaka, Bangladesh',st:'Presented',n:'IEEE Xplore publication in process'},
+ {ty:'j',tp:'dm',y:'2025',t:'Analysis of Bangladesh Earthquake Data Using Data Mining Techniques',v:'<i>Journal of Geography &amp; Natural Disasters</i>',st:'Published',n:'Published January 2025; preprint on Research Square, 2023'},
+ {ty:'c',tp:'sus',y:'2025',t:'A Sustainable Federated Swarm Intelligence Framework for Solar-Powered Autonomous Drones in Disaster Response and Environmental Monitoring',v:'ICASF 2025, Abu Dhabi University, UAE',st:'Presented',n:'Springer proceedings in process'},
+ {ty:'c',tp:'mat',y:'2025',t:'Tuning Charge Dynamics through La³⁺ Substitution in CoFe₂O₄: Insight for Energy Storage Efficiency',v:'ICAP 2025, SUST, Sylhet, Bangladesh',st:'',n:''},
+ {ty:'c',tp:'health',y:'2024',t:'A Review of Cardiovascular Diseases Using MRI Image Classification Techniques',v:'7th IEOM Bangladesh International Conference, 2024, AIUB, Dhaka',st:'',n:''}
+];
+$('#refs').innerHTML=pubs.map((p,i)=>`<li class="ref" data-i="${i}"><span class="no">[${i+1}]</span><div><h3>${p.t}</h3><p class="v">${p.v}, ${p.y}</p><p class="k">${p.ty==='j'?'Journal article':'Conference paper'} · ${TOP[p.tp]}${p.n?' · '+p.n:''}</p></div><span class="st ${p.st==='Published'?'pub':p.st==='Presented'?'pre':''}">${p.st||'Conference'}</span></li>`).join('');
+const RF=[['all','All papers',()=>true],['j','Journal articles',p=>p.ty==='j'],['c','Conference papers',p=>p.ty==='c'],['pub','Published',p=>p.st==='Published']];
+let rf='all',tp=null;
+$('#rf').innerHTML=RF.map(([id,l,f],i)=>`<button type="button" data-id="${id}" aria-pressed="${i===0}">${l}<span class="n">${pubs.filter(f).length}</span></button>`).join('');
+const max=Math.max(...Object.keys(TOP).map(k=>pubs.filter(p=>p.tp===k).length));
+$('#bars').innerHTML=Object.keys(TOP).map(k=>{const n=pubs.filter(p=>p.tp===k).length;return`<button type="button" data-k="${k}" aria-pressed="false"><span>${TOP[k]}</span><b>${n}</b><span class="tr"><i style="width:${n/max*100}%"></i></span></button>`}).join('');
+function applyR(){const f=RF.find(r=>r[0]===rf)[2];let c=0;$$('#refs .ref').forEach(el=>{const p=pubs[el.dataset.i],ok=f(p)&&(!tp||p.tp===tp);el.hidden=!ok;c+=ok});$('#none').hidden=c>0}
+$('#rf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rf=b.dataset.id;$$('#rf button').forEach(x=>x.setAttribute('aria-pressed',x===b));applyR()});
+$('#bars').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tp=tp===b.dataset.k?null:b.dataset.k;$$('#bars button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===tp));applyR()});
+
+/* ---------- skills ---------- */
+const P={cnn:'CNN brain tumour MRI classification',cer:'CerebriLite-CAM paper, IEEE COMPAS 2026',hos:'Hospital resource management paper, IEEE Xplore',eq:'Bangladesh earthquake data mining paper',wq:'AIUB smart water quality monitoring',med:'MediTrack hospital management system',tol:'To-Let Hub home rental system',fcb:'FC Bayern Munich club management system',cin:'CindoraBD website',apx:'Apex Rush 3D racing game',hol:'The Hollow Night animated film'};
+const GR=[
+ ['prog','Programming','Languages I write in, from research code to desktop apps.',[['Python',['cnn','apx']],['C#',['fcb']],['C++',[]],['Java',['tol']],['JavaScript',['hol']],['PHP',['med']],['MATLAB',[]]]],
+ ['web','Web & desktop','Interfaces for web and desktop apps.',[['HTML',['hol']],['CSS',[]],['WinForms',['fcb']],['ADO.NET',['fcb']],['Java Swing',['tol']]]],
+ ['db','Databases','Relational databases behind my apps.',[['MySQL',['med']],['Oracle',[]],['Microsoft SQL Server',['fcb']]]],
+ ['ai','AI & data science','Models for medical imaging and health analytics.',[['Machine Learning',['hos','eq']],['Deep Learning (CNNs)',['cnn','cer']],['Pandas',[]],['NumPy',[]],['Matplotlib',[]]]],
+ ['res','Research & analysis','Writing and statistics tools for research.',[['LaTeX',[]],['SPSS',[]],['RStudio',[]]]],
+ ['iot','Hardware & IoT','Microcontrollers and sensors for real-time monitoring.',[['Arduino',['wq']],['ESP32',['wq']],['Sensor Integration',['wq']],['Circuit Simulation',[]]]],
+ ['tool','Tools','Version control, design and deployment.',[['Git',[]],['Figma',[]],['Vercel',['cin']]]]
+];
+const SK=[];GR.forEach(([g,gn,gd,list])=>list.forEach(([n,u])=>SK.push({g,gn,gd,n,u})));
+$('#groups').innerHTML=GR.map(([g,gn,,l])=>`<button type="button" data-g="${g}" aria-pressed="false"><b>${gn}</b><span>${l.length} skills</span></button>`).join('');
+$('#chips').innerHTML=SK.map((s,i)=>`<button class="chip" type="button" data-i="${i}" data-g="${s.g}" aria-pressed="false">${s.n}</button>`).join('');
+function showS(i){const s=SK[i];$('#used').innerHTML=`<small>${s.gn}</small><h3>${s.n}</h3>${s.u.length?`<p>Where I used it</p><ul>${s.u.map(k=>`<li>${P[k]}</li>`).join('')}</ul>`:`<p>${s.gd}</p>`}`;$$('.chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.i===i))}
+$('#chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)showS(+c.dataset.i)});
+$('#groups').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';
+ $$('#groups button').forEach(x=>x.setAttribute('aria-pressed',on&&x===b));const g=on?b.dataset.g:null;
+ $$('.chip').forEach(c=>c.classList.toggle('dim',!!g&&c.dataset.g!==g));if(g)showS(SK.findIndex(s=>s.g===g))});
+showS(SK.findIndex(s=>s.n==='Deep Learning (CNNs)'));
+
+/* ---------- projects ---------- */
+const A='var(--acc)',I='var(--ink)',S='var(--bg)';
+const ART={
+ mri:()=>{let g='';for(let k=1;k<6;k++)g+=`<ellipse cx="200" cy="112" rx="${68*k/5}" ry="${84*k/5}" fill="none" stroke="${I}" stroke-opacity=".25" stroke-width="2"/>`;return `<ellipse cx="200" cy="112" rx="76" ry="92" fill="none" stroke="${I}" stroke-width="5"/>${g}<line x1="200" y1="24" x2="200" y2="200" stroke="${I}" stroke-opacity=".4" stroke-width="2"/><circle cx="234" cy="84" r="34" fill="${A}" fill-opacity=".25"/><circle cx="234" cy="84" r="16" fill="${A}"/>${[0,1,2].map(i=>`<rect x="${300}" y="${70+i*30}" width="${70-i*20}" height="14" rx="5" fill="${i?I:A}" fill-opacity="${i?.15:1}"/>`).join('')}`},
+ wave:()=>{let p='M0 140';for(let x=0;x<=400;x+=5)p+=` L${x} ${(140-18*Math.sin(x/24)).toFixed(1)}`;return `<path d="${p} L400 225 L0 225Z" fill="${A}" fill-opacity=".2"/><path d="${p}" fill="none" stroke="${A}" stroke-width="4"/><rect x="150" y="34" width="100" height="62" rx="10" fill="${S}" stroke="${I}" stroke-width="2.5"/><circle cx="178" cy="65" r="12" fill="${A}"/><rect x="198" y="55" width="38" height="8" rx="3" fill="${I}" fill-opacity=".35"/><rect x="198" y="70" width="26" height="8" rx="3" fill="${I}" fill-opacity=".2"/><line x1="200" y1="96" x2="200" y2="150" stroke="${I}" stroke-width="3"/>`},
+ med:()=>`<rect x="70" y="30" width="260" height="165" rx="14" fill="${S}" stroke="${I}" stroke-width="2.5"/><rect x="70" y="30" width="72" height="165" rx="14" fill="${A}" fill-opacity=".14"/>${[0,1,2,3].map(i=>`<circle cx="106" cy="${62+i*34}" r="9" fill="${i?I:A}" fill-opacity="${i?.25:1}"/>`).join('')}<path d="M232 66h18v18h18v18h-18v18h-18v-18h-18v-18h18Z" fill="${A}"/>${[0,1].map(i=>`<rect x="172" y="${146+i*22}" width="${130-i*40}" height="12" rx="4" fill="${I}" fill-opacity=".18"/>`).join('')}`,
+ nodes:()=>`<g stroke="${I}" stroke-opacity=".35" stroke-width="2.5"><line x1="70" y1="112" x2="200" y2="55"/><line x1="70" y1="112" x2="200" y2="170"/><line x1="200" y1="55" x2="330" y2="112"/><line x1="200" y1="170" x2="330" y2="112"/></g>${[[70,112],[200,55],[200,170],[330,112]].map(([a,b],i)=>`<circle cx="${a}" cy="${b}" r="${i===3?28:20}" fill="${i===3?A:S}" stroke="${A}" stroke-width="3"/>`).join('')}<path d="M62 116c4-14 14-18 16-26" stroke="${A}" stroke-width="3" fill="none"/>`,
+ house:()=>`<path d="M120 112 200 46l80 66v86H120Z" fill="${S}" stroke="${I}" stroke-width="3" stroke-linejoin="round"/><path d="M100 120 200 36l100 84" fill="none" stroke="${A}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><rect x="182" y="146" width="36" height="52" rx="4" fill="${A}"/><rect x="138" y="124" width="30" height="26" rx="3" fill="${I}" fill-opacity=".2"/><rect x="232" y="124" width="30" height="26" rx="3" fill="${I}" fill-opacity=".2"/><rect x="292" y="60" width="64" height="30" rx="8" fill="${A}" fill-opacity=".18"/><text x="324" y="81" text-anchor="middle" font-size="16" font-weight="600" fill="${A}">TO-LET</text>`,
+ pitch:()=>`<rect x="60" y="34" width="280" height="158" rx="10" fill="${A}" fill-opacity=".14" stroke="${I}" stroke-width="2.5"/><line x1="200" y1="34" x2="200" y2="192" stroke="${I}" stroke-width="2.5"/><circle cx="200" cy="113" r="30" fill="none" stroke="${I}" stroke-width="2.5"/><rect x="60" y="78" width="36" height="70" fill="none" stroke="${I}" stroke-width="2.5"/><rect x="304" y="78" width="36" height="70" fill="none" stroke="${I}" stroke-width="2.5"/>${[[140,80],[150,150],[250,100],[270,60]].map(([a,b],i)=>`<circle cx="${a}" cy="${b}" r="9" fill="${i<2?A:I}"/>`).join('')}`,
+ web:()=>`<rect x="56" y="30" width="288" height="168" rx="14" fill="${S}" stroke="${I}" stroke-width="2.5"/><line x1="56" y1="58" x2="344" y2="58" stroke="${I}" stroke-opacity=".3" stroke-width="2"/>${[0,1,2].map(i=>`<circle cx="${76+i*16}" cy="44" r="5" fill="${i?I:A}" fill-opacity="${i?.3:1}"/>`).join('')}<rect x="80" y="78" width="140" height="18" rx="5" fill="${I}" fill-opacity=".75"/><rect x="80" y="104" width="110" height="10" rx="4" fill="${I}" fill-opacity=".2"/><rect x="80" y="130" width="70" height="26" rx="13" fill="${A}"/><path d="M290 160 262 112h56Z" fill="${A}" fill-opacity=".85"/>`,
+ race:()=>`<path d="M170 60h60l120 165H50Z" fill="${I}" fill-opacity=".12"/>${[0,1,2,3].map(i=>`<rect x="${197-i*2}" y="${72+i*38}" width="${6+i*4}" height="${14+i*6}" fill="${I}" fill-opacity=".5"/>`).join('')}<rect x="168" y="166" width="64" height="34" rx="9" fill="${A}"/><rect x="178" y="152" width="44" height="18" rx="6" fill="${A}" fill-opacity=".6"/><circle cx="178" cy="202" r="7" fill="${I}"/><circle cx="222" cy="202" r="7" fill="${I}"/><rect x="190" y="86" width="20" height="12" rx="3" fill="${I}" fill-opacity=".6"/><rect x="232" y="110" width="26" height="15" rx="4" fill="${I}" fill-opacity=".6"/><circle cx="340" cy="44" r="22" fill="none" stroke="${A}" stroke-width="3"/><circle cx="346" cy="40" r="4" fill="${A}"/>`,
+ night:()=>{let st='';const r=rnd(5);for(let i=0;i<26;i++)st+=`<circle cx="${(r()*400).toFixed(0)}" cy="${(r()*110).toFixed(0)}" r="${(r()*1.8+.6).toFixed(1)}" fill="${I}" fill-opacity=".55"/>`;return `${st}<circle cx="290" cy="64" r="32" fill="${A}"/><circle cx="304" cy="56" r="28" fill="var(--soft)"/><path d="M0 225V170q60-30 120 0t140-10 140 20v45Z" fill="${I}" fill-opacity=".85"/>${[70,110,330].map((a,i)=>`<path d="M${a} 178l-${16+i*3} 0 ${16+i*3}-${60+i*10}z" fill="${I}"/>`).join('')}`}
+};
+const PR=[
+ {c:'ai',a:'mri',t:'CNN brain tumour MRI classification',d:'A convolutional neural network that classifies brain tumour MRI scans. I compared dropout configurations and visualised model performance.',tl:['Python','Deep learning','CNNs']},
+ {c:'ai',a:'wave',t:'AIUB smart water quality monitoring',d:'IoT system that tracks water quality in real time with sensors on Arduino and ESP32.',tl:['Arduino','ESP32','Sensors']},
+ {c:'sw',a:'med',t:'MediTrack hospital management',d:'Web app with separate role-based portals for admins, doctors, receptionists and patients.',tl:['PHP','MySQL']},
+ {c:'sw',a:'nodes',t:'Agricultural supply chain management',d:'Web platform linking farmers, buyers and delivery partners, with fair pricing and order tracking.',tl:['Web','Role-based access']},
+ {c:'sw',a:'house',t:'To-Let Hub home rental',d:'Real-estate app with role-based access, secure login, property filtering and visit booking.',tl:['Java','Swing']},
+ {c:'sw',a:'pitch',t:'FC Bayern Munich club management',d:'Desktop app for managing players, matches and club operations.',tl:['C#','WinForms','SQL Server']},
+ {c:'sw',a:'web',t:'CindoraBD website',d:'Web platform I developed and deployed on Vercel.',tl:['Web','Vercel']},
+ {c:'game',a:'race',t:'Apex Rush 3D racing game',d:'Pseudo-3D arcade racer with five AI rivals, procedurally generated tracks, nitro, a minimap and saved high scores.',tl:['Python','Pygame']},
+ {c:'game',a:'night',t:'The Hollow Night',d:'An 11-minute narrated animated film built entirely in code.',tl:['HTML5 Canvas','Web Audio API']}
+];
+const CAT={ai:'AI, research & IoT',sw:'Software & web',game:'Games & graphics'};
+$('#pl').innerHTML=PR.map((p,i)=>`<article class="pc" data-i="${i}"><div class="art"><svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ART[p.a]()}</svg></div><div class="b"><p class="m">${CAT[p.c]}</p><h3>${p.t}</h3><p>${p.d}</p><div class="tools">${p.tl.map(s=>`<span>${s}</span>`).join('')}</div></div></article>`).join('');
+const PF=[['all','All projects'],['ai',CAT.ai],['sw',CAT.sw],['game',CAT.game]];
+$('#pf').innerHTML=PF.map(([id,l],i)=>`<button type="button" data-id="${id}" aria-pressed="${i===0}">${l}<span class="n">${id==='all'?PR.length:PR.filter(p=>p.c===id).length}</span></button>`).join('');
+$('#pf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#pf button').forEach(x=>x.setAttribute('aria-pressed',x===b));const id=b.dataset.id;$$('#pl .pc').forEach(el=>el.hidden=id!=='all'&&PR[el.dataset.i].c!==id)});
+
+/* ---------- contact ---------- */
+const cb=$('#copy');
+cb.addEventListener('click',async()=>{let ok=false;try{await navigator.clipboard.writeText(EMAIL);ok=true}catch(e){const ta=document.createElement('textarea');ta.value=EMAIL;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();try{ok=document.execCommand('copy')}catch(_){}ta.remove()}
+ cb.textContent=ok?'Copied':'Copy failed';setTimeout(()=>cb.textContent='Copy',1800)});
+$('#cf').addEventListener('submit',e=>{e.preventDefault();const n=$('#fn').value.trim(),m=$('#fe').value.trim(),s=$('#fs').value.trim(),t=$('#fm').value.trim(),note=$('#note');
+ if(!n||!t){note.className='note err';note.textContent='Add your name and a message to continue.';(n?$('#fm'):$('#fn')).focus();return}
+ note.className='note';note.textContent=`Opening your email app. If nothing opens, write to ${EMAIL}`;
+ location.href=`mailto:${EMAIL}?subject=${encodeURIComponent(s||'Hello from '+n)}&body=${encodeURIComponent(t+'\n\n'+n+(m?'\n'+m:''))}`});
+}
+</script>
+</body>
+</html>
